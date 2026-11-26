@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#232329" />
+    <title>Your Name — Creative Frontend Developer</title>
+    <meta name="description" content="Portfolio of Your Name, creative frontend developer. (Placeholder content.)" />
+  </head>
+  <body class="is-loading">
+    <canvas id="webgl" aria-hidden="true"></canvas>
+
+    <!-- Shared SVG filter for the wavy card frames (scale driven by scroll velocity) -->
+    <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+      <filter id="wavy" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <div class="preloader" aria-live="polite">
+      <span class="label">Loading</span>
+      <span class="label preloader-count">0%</span>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+
+    <main>
+      <section class="stage" aria-label="Portfolio">
+        <!-- 1. Hero -->
+        <div class="panel hero" data-panel="hero">
+          <h1 class="hero-name">Your Name</h1>
+          <p class="hero-title">Creative Frontend Developer</p>
+          <p class="hero-hint label">Scroll</p>
+        </div>
+
+        <!-- 2. Globe -->
+        <div class="panel globe" data-panel="globe">
+          <svg class="globe-ring" viewBox="-100 -100 200 200" aria-label="Working globally. Available everywhere.">
+            <defs>
+              <path id="ring-path" d="M -82,0 a 82,82 0 1,1 164,0 a 82,82 0 1,1 -164,0" />
+            </defs>
+            <g class="globe-ring-rot">
+              <text><textPath href="#ring-path" startOffset="0%">Working globally</textPath></text>
+              <text><textPath href="#ring-path" startOffset="50%">Available everywhere</textPath></text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 3. Location -->
+        <div class="panel location" data-panel="location">
+          <p class="caption">
+            <span class="label">Based in</span>
+            <span>Italy — placeholder location</span>
+            <span class="muted">41.9° N, 12.5° E</span>
+          </p>
+        </div>
+
+        <!-- 4. Approach -->
+        <div class="panel approach" data-panel="approach">
+          <div class="approach-copy">
+            <p class="label">Approach</p>
+            <p class="lead">
+              I bring creative instinct to every project — shaping interactions, motion and visual ideas
+              until an interface feels less like a page and more like a place.
+            </p>
+            <p class="muted">
+              From first sketch to shipped code, I care about the small details: how something moves,
+              how it responds to a cursor, and how it makes people feel. (Placeholder copy.)
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. Selected works -->
+        <div class="panel works" data-panel="works">
+          <p class="label works-label">Some selected works</p>
+          <div class="works-strip"></div>
+        </div>
+
+        <!-- 6a. More -->
+        <div class="panel more" data-panel="more">
+          <p class="more-text">And still working on plenty more.</p>
+        </div>
+
+        <!-- 6b. Contact -->
+        <div class="panel contact" data-panel="contact">
+          <div class="contact-inner">
+            <p class="label">Get in touch</p>
+            <a class="contact-email" href="mailto:hello@example.com">hello@example.com</a>
+            <p class="muted contact-alt">or reach out on <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></p>
+          </div>
+          <footer class="footer">
+            <span>© <span class="footer-year"></span> Your Name</span>
+            <span>This website doesn't use cookies</span>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
